@@ -1,0 +1,9 @@
+#cpp place place
+/home/nyamo/catkin_ws/src/delivery_navigation/src
+
+#compile
+g++ -I /opt/ros/kinetic/include -L /opt/ros/kinetic/lib -o joy_to_cmd_vel joy_to_cmd_vel2.cpp -lroscpp -lrosconsole -lroscpp_serialization -lrostime -lboost_system
+
+#exe file place
+/home/nyamo/catkin_ws/devel/lib/delivery_navigation
+

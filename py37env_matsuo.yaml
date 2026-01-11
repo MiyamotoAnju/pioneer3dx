@@ -1,0 +1,49 @@
+name: py37env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - ca-certificates=2022.07.19=haa95532_0
+  - certifi=2022.9.14=py37haa95532_0
+  - freetype=2.10.4=hd328e21_0
+  - jpeg=9e=h2bbff1b_0
+  - lerc=3.0=hd77b12b_0
+  - libdeflate=1.8=h2bbff1b_5
+  - libpng=1.6.37=h2a8f88b_0
+  - libtiff=4.4.0=h8a3f274_0
+  - libwebp=1.2.2=h2bbff1b_0
+  - lz4-c=1.9.3=h2bbff1b_1
+  - openssl=1.1.1q=h2bbff1b_0
+  - pillow=9.2.0=py37hdc2b20a_1
+  - pip=22.1.2=py37haa95532_0
+  - pyautogui=0.9.53=py37h03978a9_0
+  - pymsgbox=1.0.9=pyh9f0ad1d_0
+  - pyscreeze=0.1.27=pyhd8ed1ab_0
+  - python=3.7.13=h6244533_0
+  - python_abi=3.7=2_cp37m
+  - pytweening=1.0.3=py_0
+  - setuptools=63.4.1=py37haa95532_0
+  - sqlite=3.39.2=h2bbff1b_0
+  - tk=8.6.12=h2bbff1b_0
+  - vc=14.2=h21ff451_1
+  - vs2015_runtime=14.27.29016=h5e58377_2
+  - wheel=0.37.1=pyhd3eb1b0_0
+  - wincertstore=0.2=py37haa95532_2
+  - xz=5.2.6=h8cc25b3_0
+  - zlib=1.2.12=h8cc25b3_3
+  - zstd=1.5.2=h19a0ad4_0
+  - pip:
+    - cython==0.29.30
+    - glfw==2.5.5
+    - multipledispatch==0.6.0
+    - numpy==1.21.6
+    - opencv-python==4.6.0.66
+    - pygame==2.1.2
+    - pyglm==2.5.7
+    - pyopengl==3.1.5
+    - pyopengl-accelerate==3.1.5
+    - pyrr==0.10.3
+    - pyzed==3.7
+    - six==1.16.0
+    - wxpython==4.2.0
+prefix: C:\Users\matsuo\.conda\envs\py37env

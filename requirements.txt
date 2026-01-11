@@ -1,0 +1,20 @@
+certifi @ file:///C:/b/abs_4f5wo627a3/croots/recipe/certifi_1663615677642/work/certifi
+Cython==0.29.30
+glfw==2.5.5
+multipledispatch==0.6.0
+numpy==1.21.6
+opencv-python==4.6.0.66
+Pillow==9.2.0
+PyAutoGUI @ file:///D:/bld/pyautogui_1634124353802/work
+pygame==2.1.2
+PyGLM==2.5.7
+PyMsgBox @ file:///home/conda/feedstock_root/build_artifacts/pymsgbox_1602398310849/work
+PyOpenGL @ file:///C:/Program%20Files%20%28x86%29/ZED%20SDK/PyOpenGL-3.1.5-cp37-cp37m-win_amd64.whl
+PyOpenGL-accelerate @ file:///C:/Program%20Files%20%28x86%29/ZED%20SDK/PyOpenGL_accelerate-3.1.5-cp37-cp37m-win_amd64.whl
+pyrr==0.10.3
+PyScreeze @ file:///home/conda/feedstock_root/build_artifacts/pyscreeze_1618749600070/work
+PyTweening==1.0.3
+pyzed @ file:///C:/Program%20Files%20%28x86%29/ZED%20SDK/pyzed-3.7-cp37-cp37m-win_amd64.whl
+six==1.16.0
+wincertstore==0.2
+wxPython==4.2.0
