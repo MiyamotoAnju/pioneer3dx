@@ -22,7 +22,7 @@ import csv
 import math # tan関数や円周率を使うために必要
 # ▲▲▲▲▲ 追加ここまで ▲▲▲▲▲
 
-import qaa as q
+#import qaa as q
 
 import pyautogui
 import os
@@ -449,7 +449,7 @@ class GLViewer:
         glMatrixMode(GL_MODELVIEW); glPopMatrix()
     ################
 
-    def init(self, _argc, _argv, camera_model, fx, fy, cx, cy, distortion, res, testerid, delay_sec, condition): # _params = sl.CameraParameters
+    def init(self, _argc, _argv, camera_model, fx, fy, cx, cy, distortion, res, testerid, delay_sec, condition, exp_condition): # _params = sl.CameraParameters
         self._argc = _argc
         self._argv = _argv
         self.camera_model = camera_model
@@ -461,6 +461,7 @@ class GLViewer:
         self.res = res
         self.testerid = testerid
         self.condition = condition
+        self.exp_condition = exp_condition  # 実験条件区分 (A, B, C)
         self.delay_sec = delay_sec
         self.display_count = 0
 
@@ -705,7 +706,7 @@ class GLViewer:
                 self.delay_file.close()
                 print("遅延時間のCSVファイルを保存しました。")
             # ▲▲▲▲▲ 追加ここまで ▲▲▲▲▲
-            q.question(self.testerid, self.condition)
+            #q.question(self.testerid, self.condition)
     
     def keyboardUp(self, key, x, y):
         self.sendchar = b' '
@@ -739,7 +740,9 @@ class GLViewer:
             + "   s = " + str(self.keyup_s).rjust(2, " ") + "   a = " + str(self.keyup_a).rjust(2, " ") + "   d = " + str(self.keyup_d).rjust(2, " ") 
             + "   x = " + str(self.keyup_x).rjust(2, " ") + "   z = " + str(self.keyup_z).rjust(2, " ") + "   c = " + str(self.keyup_c).rjust(2, " "))
             '''
-            f2 = open('NFD_' + str(self.testerid) + '_' + str(self.condition) + '_KEY.csv', 'a', newline='')
+            log_filename = 'NFD_' + str(self.testerid) + '_' + str(self.exp_condition) + '_KEY.csv'
+            f2 = open(log_filename, 'a', newline='')
+            #f2 = open('NFD_' + str(self.testerid) + '_' + str(self.condition) + '_KEY.csv', 'a', newline='')
             # data = [
             # 'press_w', 'press_q', 'press_e', 'press_s', 'press_a', 'press_d', 'press_x', 'press_z', 'press_c', 
             # 'up_w', 'up_q', 'up_e', 'up_s', 'up_a', 'up_d', 'up_x', 'up_z', 'up_c']
@@ -749,9 +752,10 @@ class GLViewer:
             writer = csv.writer(f2)
             writer.writerow(data)
             f2.close()
-            print('NFD_' + str(self.testerid) + '_' + str(self.condition) + '_KEY.csv is outputed')
-            os.rename('NFD_LOG.csv', 'NFD_' + str(self.testerid) + '_' + str(self.condition) + '_LOG.csv')
-            print('NFD_' + str(self.testerid) + '_' + str(self.condition) + '_LOG.csv is outputed')
+            print(log_filename + ' is outputed')
+            final_log_name = 'NFD_' + str(self.testerid) + '_' + str(self.exp_condition) + '_LOG.csv'
+            os.rename('NFD_LOG.csv', final_log_name)
+            print(final_log_name + ' is outputed')
             self.close_func()
         elif ord(key) == 112:  # 'p'
             if self.lock == False:
