@@ -3,6 +3,7 @@ import os
 os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 
+
 import cv2
 import numpy as np
 import tensorflow as tf
@@ -11,7 +12,7 @@ class TerrainClassifier:
     def __init__(self, model_path=None):
         if model_path is None:
             base_dir = os.path.dirname(__file__)
-            model_path = os.path.join(base_dir, 'results', 'model_3class_20epoch.h5')
+            model_path = os.path.join(base_dir, 'results', 'model_3class_20epoch_new.h5')
         
         self.img_size = 100
         self.labels = ['Grass', 'Gravel', 'Carpet']

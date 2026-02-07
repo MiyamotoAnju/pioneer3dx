@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 
 # --- 設定項目 ---
 # 読み込むCSVファイル名
-csv_file = '2kHz_imu_carpet.csv'
+csv_file = '2kHz_imu_grass.csv'
 # フーリエ変換する列の名前
 column_name = 'AccZ'
 # 検出する主要周波数の数
@@ -113,12 +113,12 @@ plt.figure(figsize=(10, 4))
 plt.plot(t, synthetic_wave, color='blue', lw=1)
 #plt.title('Synthetic Wave of Top Frequency Components')
 plt.xlabel('Time (s)')
-plt.ylabel('Amplitude')
+plt.ylabel('Amplitude(g)')
 plt.legend()
 plt.grid(True)
 plt.tight_layout()
 plt.ylim(0.4, 2.0)
-plt.savefig('carpet_acc_2.pdf')
+plt.savefig('grass_acc_3.pdf')
 plt.show() # ここで3つ目を表示
 
 """

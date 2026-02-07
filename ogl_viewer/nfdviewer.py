@@ -416,6 +416,9 @@ class GLViewer:
         self.lock = True
         self.checkcount = 0
 
+        # ▼▼▼ 追加：Enterキー検知用のフラグ ▼▼▼
+        self.enter_event_flag = False
+        # ▲▲▲ 追加ここまで ▲▲▲
         ###追加##
         self.terrain_probs = [0.0, 0.0, 0.0] # AI判定結果
         self.terrain_labels = ['Grass', 'Gravel', 'Carpet']
@@ -757,6 +760,13 @@ class GLViewer:
             os.rename('NFD_LOG.csv', final_log_name)
             print(final_log_name + ' is outputed')
             self.close_func()
+            
+        # ▼▼▼ 追加：Enterキー(13)の検知 ▼▼▼
+        elif ord(key) == 13: 
+            self.enter_event_flag = True
+            print(">>> [EVENT] Enterキーが押されました")
+        # ▲▲▲ 追加ここまで ▲▲▲
+        
         elif ord(key) == 112:  # 'p'
             if self.lock == False:
                 self.pointsize = 3

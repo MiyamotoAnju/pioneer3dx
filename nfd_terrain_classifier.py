@@ -7,6 +7,8 @@ import math
 import time
 import multiprocessing 
 import socket 
+import ogl_viewer.qaa as qaa  # アンケート用モジュールをインポート
+import csv # 冒頭に追加
 
 # 分類プロセス用の関数
 def classification_process(input_queue, output_queue):
@@ -69,6 +71,14 @@ if __name__ == "__main__":
 
     # バッファ用のリスト
     audio_probs_buffer = [] 
+
+    # ▼▼▼ 追加：反応時間計測用CSVの準備 ▼▼▼
+    reaction_log_name = f"NFD_{testerid}_{exp_condition}_REACTION.csv"
+    f_reaction = open(reaction_log_name, 'w', newline='')
+    writer_reaction = csv.writer(f_reaction)
+    # ヘッダー：経過時間, 草, 砂利, カーペット, イベント
+    writer_reaction.writerow(['Elapsed_Time', 'Grass', 'Gravel', 'Carpet', 'Event'])
+    # ▲▲▲ 追加ここまで ▲▲▲
     
     # ZEDカメラの初期化設定
     init = sl.InitParameters()
@@ -93,8 +103,9 @@ if __name__ == "__main__":
     input_q = multiprocessing.Queue(maxsize=1)
     output_q = multiprocessing.Queue(maxsize=1)
 
-    delay_sec = 2.0
+    delay_sec = 4.0
     condition = 'u' # デフォルト条件
+
 
     # Viewer初期化 (入力された testerid と condition を渡す)
     viewer = gl.GLViewer()
@@ -114,6 +125,7 @@ if __name__ == "__main__":
     mat = sl.Mat()
     point_cloud = sl.Mat(res.width, res.height, sl.MAT_TYPE.F32_C4, sl.MEM.CPU)
     runtime = sl.RuntimeParameters()
+
 
     try:
         while viewer.is_available():
@@ -139,6 +151,38 @@ if __name__ == "__main__":
                     else:
                         audio_probs_buffer.append({'time': time.time(), 'data': probs})
 
+                
+                # --- 送信およびログ記録用の現在の確率取得 ---
+                current_probs = [0.0, 0.0, 0.0]
+                if audio_cond == 'b':
+                    current_probs = viewer.terrain_probs
+                elif audio_cond == 'a':
+                    # 条件Aの場合はバッファの最新ではなく、現在提示されている（遅延後の）値を記録
+                    current_probs = viewer.terrain_probs
+                else: # 条件C
+                    # 条件CでもAIは裏で動いているため、最新の判定結果を取得して記録する
+                    if not output_q.empty():
+                         viewer.terrain_probs = output_q.get()
+                    current_probs = viewer.terrain_probs
+                
+                # ▼▼▼ 追加：反応時間・判定結果の記録ロジック ▼▼▼
+                elapsed_time = time.time() - start_time
+                event_label = ""
+                if viewer.enter_event_flag:
+                    event_label = "ENTER_PRESSED"
+                    viewer.enter_event_flag = False # フラグをリセット
+
+                # 毎フレーム（grab成功時）、現在の経過時間とAI判定値、イベントを記録
+                writer_reaction.writerow([
+                    f"{elapsed_time:.4f}", 
+                    f"{current_probs[0]:.4f}", 
+                    f"{current_probs[1]:.4f}", 
+                    f"{current_probs[2]:.4f}", 
+                    event_label
+                ])
+                # ▲▲▲ 追加ここまで ▲▲▲
+
+
                 # --- 送信ロジック ---
                 current_probs = None
                 
@@ -150,6 +194,7 @@ if __name__ == "__main__":
                         current_probs = item['data']
                         viewer.terrain_probs = current_probs
                 # 条件Cの場合は current_probs を更新しない（またはNoneのまま）
+                
 
                 # 判定結果に基づき送信 (send_ai_udp が True の場合のみ)
                 if current_probs and send_ai_udp:
@@ -172,8 +217,20 @@ if __name__ == "__main__":
             time.sleep(0.001)
 
     finally:
+        # ▼▼▼ 追加：ファイルのクローズ ▼▼▼
+        f_reaction.close()
+        print(f"反応時間記録を保存しました: {reaction_log_name}")
+        # ▲▲▲ 追加ここまで ▲▲▲
+
         input_q.put(None)
         sock.close() 
         if cam.is_opened():
             cam.close()
-        print("システムを終了しました。")
+
+        
+        # 2. アンケート機能の呼び出しを追加
+        # Viewerが終了（ESCキー押下）した後に、この行が実行されます
+        print("\n計測が終了しました。アンケートに回答してください...")
+        qaa.question(testerid, exp_condition) 
+        
+        print("システムを完全に終了しました。")

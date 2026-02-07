@@ -131,7 +131,8 @@ if __name__ == "__main__":
     # viewerの初期化パラメータに `testerid`, `delay_sec`, `condition` が渡されています。
     # これらは `nfdviewer.py` で使われる可能性があります。
     viewer = gl.GLViewer()
-    viewer.init(len(sys.argv), sys.argv, camera_model, fx, fy, cx, cy, distortion, res, testerid, delay_sec, condition)
+    exp_condition = "a"
+    viewer.init(len(sys.argv), sys.argv, camera_model, fx, fy, cx, cy, distortion, res, testerid, delay_sec, condition, exp_condition)
     point_cloud = sl.Mat(res.width, res.height, sl.MAT_TYPE.F32_C4, sl.MEM.CPU)
 
     runtime = sl.RuntimeParameters()
